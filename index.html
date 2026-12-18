@@ -46,6 +46,22 @@
     main { max-width: 1050px; margin: auto; padding: 2rem 1.5rem; }
     section { padding: 3.5rem 0; border-bottom: 1px solid var(--border); }
     section:last-child { border-bottom: none; }
+
+    /* Centrage de la section d'accueil */
+    #profil {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 5rem 0;
+    }
+    .hero-buttons {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
     
     h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
     h2 { font-size: 1.75rem; color: var(--primary); margin-bottom: 1.5rem; }
@@ -70,8 +86,6 @@
       border-radius: 6px;
       text-decoration: none;
       font-weight: 600;
-      margin-top: 0.5rem;
-      margin-right: 0.75rem;
       transition: opacity 0.2s;
     }
     .btn:hover { opacity: 0.9; }
@@ -130,14 +144,14 @@
   </header>
 
   <main>
-    <!-- ACCUEIL / PROFIL -->
+    <!-- ACCUEIL / PROFIL CENTRÉ -->
     <section id="profil">
       <span class="badge">BTS SIO — Option SISR (2026 - 2028)</span>
       <h1>Evann MOREAU</h1>
-      <p style="font-size: 1.15rem; color: var(--text); max-width: 720px;">
+      <p style="font-size: 1.15rem; color: var(--text); max-width: 720px; margin: 0 auto 1.25rem auto;">
         Technicien Systèmes et Réseaux en alternance. Bienvenue sur mon portfolio regroupant mes projets techniques, mes missions en entreprise et ma veille technologique.
       </p>
-      <div>
+      <div class="hero-buttons">
         <a href="#projets" class="btn">Voir mes projets</a>
         <!-- Remplacez # par le nom de votre fichier PDF une fois uploadé sur GitHub -->
         <a href="#" class="btn btn-outline">Télécharger mon CV (PDF)</a>
@@ -229,8 +243,10 @@
     <section id="contact">
       <h2>Contact</h2>
       <p>Vous souhaitez me contacter ou consulter mes dépôts de scripts et documentations ?</p>
-      <a href="https://github.com/evannmoreau" target="_blank" class="btn btn-outline">Mon profil GitHub</a>
-      <a href="mailto:votre.email@exemple.fr" class="btn">M'envoyer un e-mail</a>
+      <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem;">
+        <a href="https://github.com" target="_blank" class="btn btn-outline">Mon profil GitHub</a>
+        <a href="mailto:votre.email@exemple.fr" class="btn">M'envoyer un e-mail</a>
+      </div>
     </section>
   </main>
 
