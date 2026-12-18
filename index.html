@@ -43,16 +43,20 @@
     .nav-links a { color: var(--text); text-decoration: none; font-size: 0.95rem; transition: color 0.2s; }
     .nav-links a:hover { color: var(--primary); }
     
-    main { max-width: 1050px; margin: auto; padding: 2rem 1.5rem; }
-    section { padding: 3.5rem 0; border-bottom: 1px solid var(--border); }
+    main { max-width: 1050px; margin: auto; padding: 0 1.5rem 2rem 1.5rem; }
+    section { padding: 4.5rem 0; border-bottom: 1px solid var(--border); }
     section:last-child { border-bottom: none; }
 
+    /* Section d'accueil plein écran (occupe tout l'écran au chargement) */
     #profil {
+      min-height: calc(100vh - 65px);
       display: flex;
       flex-direction: column;
+      justify-content: center;
       align-items: center;
       text-align: center;
-      padding: 5rem 0;
+      padding: 2rem 0;
+      position: relative;
     }
     .hero-buttons {
       display: flex;
@@ -61,8 +65,35 @@
       gap: 0.75rem;
       margin-top: 0.5rem;
     }
+
+    /* Indicateur discret de défilement en bas de l'accueil */
+    .scroll-hint {
+      position: absolute;
+      bottom: 1.5rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+      text-decoration: none;
+      animation: bounce 2s infinite;
+    }
+    .scroll-hint:hover { color: var(--primary); }
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-6px); }
+      60% { transform: translateY(-3px); }
+    }
+
+    /* Apparition progressive des sections au défilement */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
     
-    h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    h1 { font-size: 2.75rem; margin-bottom: 0.5rem; }
     h2 { font-size: 1.75rem; color: var(--primary); margin-bottom: 1.5rem; }
     h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
     p { color: var(--muted); margin-bottom: 1rem; }
@@ -142,6 +173,7 @@
   </header>
 
   <main>
+    <!-- SECTION 1 : PLEIN ÉCRAN AU CHARGEMENT -->
     <section id="profil">
       <span class="badge">BTS SIO — Option SISR (2026 - 2028)</span>
       <h1>Evann MOREAU</h1>
@@ -153,9 +185,11 @@
         <a href="#" class="btn btn-outline">Télécharger mon CV (PDF)</a>
         <a href="#" class="btn btn-outline">Consulter le Tableau de Synthèse (PDF)</a>
       </div>
+      <a href="#alternance" class="scroll-hint">Défiler pour découvrir ↓</a>
     </section>
 
-    <section id="alternance">
+    <!-- SECTIONS SUIVANTES : APPARITION AU DÉFILEMENT -->
+    <section id="alternance" class="reveal">
       <h2>Parcours & Alternance</h2>
       <div class="grid">
         <div class="card">
@@ -171,7 +205,7 @@
       </div>
     </section>
 
-    <section id="projets">
+    <section id="projets" class="reveal">
       <h2>Réalisations Professionnelles</h2>
       <p>Situations professionnelles réalisées en centre de formation et en entreprise :</p>
       <div class="grid">
@@ -205,7 +239,7 @@
       </div>
     </section>
 
-    <section id="veille">
+    <section id="veille" class="reveal">
       <h2>Veille Technologique & Certifications</h2>
       <div class="grid">
         <div class="card">
@@ -222,7 +256,7 @@
       </div>
     </section>
 
-    <section id="contact">
+    <section id="contact" class="reveal">
       <h2>Contact</h2>
       <p>Vous souhaitez me contacter ou consulter mes dépôts de scripts et documentations ?</p>
       <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem;">
@@ -236,5 +270,14 @@
     <p>© 2026 Evann Moreau — Portfolio BTS SIO SISR</p>
   </footer>
 
-</body>
-</html>
+  <!-- Script léger pour détecter le défilement et afficher les sections -->
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.reveal').forEach((section) => {
