@@ -119,6 +119,8 @@
       border-radius: 4px;
       border: 1px solid var(--border);
     }
+    #mentions { display: none; }
+    #mentions:target { display: block; }
     footer {
       text-align: center;
       padding: 2rem;
@@ -126,55 +128,8 @@
       font-size: 0.9rem;
       border-top: 1px solid var(--border);
     }
-    footer a {
-      color: var(--primary);
-      text-decoration: none;
-    }
-    footer a:hover {
-      text-decoration: underline;
-    }
-
-    /* Fenêtre Mentions Légales 100% CSS */
-    .modal {
-      display: none;
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      background: rgba(15, 23, 42, 0.85);
-      z-index: 999;
-      justify-content: center;
-      align-items: center;
-      padding: 1rem;
-    }
-    .modal:target {
-      display: flex;
-    }
-    .modal-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 2rem;
-      max-width: 650px;
-      width: 100%;
-      max-height: 85vh;
-      overflow-y: auto;
-      text-align: left;
-    }
-    .modal-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 0.75rem;
-      margin-bottom: 1rem;
-    }
-    .modal-top h3 { color: var(--primary); margin: 0; }
-    .modal-close { color: var(--muted); text-decoration: none; font-size: 1.5rem; font-weight: bold; }
-    .modal-close:hover { color: var(--text); }
-    .modal-box h4 { color: var(--text); margin-top: 1rem; margin-bottom: 0.25rem; }
-    .modal-box p { font-size: 0.9rem; margin-bottom: 0.75rem; }
+    footer a { color: var(--primary); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -281,13 +236,21 @@
         <a href="mailto:votre.email@exemple.fr" class="btn">M'envoyer un e-mail</a>
       </div>
     </section>
+
+    <section id="mentions">
+      <h2>Mentions légales</h2>
+      <div class="card">
+        <p><strong>Éditeur du site :</strong> Portfolio personnel édité à titre non professionnel dans le cadre du BTS SIO (option SISR) par Evann Moreau. Contact : [votre.email@exemple.fr]</p>
+        <p><strong>Hébergement :</strong> GitHub, Inc. (GitHub Pages), 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis.</p>
+        <p><strong>Propriété intellectuelle & Données :</strong> L'ensemble des contenus présents sur ce portfolio appartient à Evann Moreau. Ce site ne collecte aucune donnée personnelle et n'utilise aucun cookie de suivi.</p>
+        <a href="#profil" class="btn btn-outline">Fermer les mentions légales</a>
+      </div>
+    </section>
   </main>
 
   <footer>
     <p>© 2026 Evann Moreau — Portfolio BTS SIO SISR | <a href="#mentions">Mentions légales</a></p>
   </footer>
 
-  <div id="mentions" class="modal">
-    <div class="modal-box">
-      <div class="modal-top">
-        <h3>Mentions légales</h3>
+</body>
+</html>
